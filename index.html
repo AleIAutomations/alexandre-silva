@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexandre Silva · AI Solutions Engineer</title>
+<meta name="description" content="Automações e agentes de IA para problemas de negócio. AI Solutions Engineer na Amorim Global, estudante de IA na FIAP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#f1ebe2; --paper:#faf7f2; --ink:#1d1814; --soft:#6b6058; --line:#e0d6c9;
+  --brown:#2a1f18; --brown-2:#4a3628; --tan:#b98a5e;
+  --blue:#1f5fd1; --blue-2:#dfe8fa;
+  --green:#2e8a57; --green-2:#dcefe3;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--sand);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.025em;line-height:1.08}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tan)}
+.kicker::before{content:"";width:26px;height:2px;background:currentColor}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--green));z-index:60}
+
+/* topo */
+.nav{position:sticky;top:0;z-index:50;background:rgba(241,235,226,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+.logo{font-family:Archivo,sans-serif;font-weight:800;font-size:18px;text-decoration:none}
+.logo span{color:var(--blue)}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:14px;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--soft)}
+.nav ul a:hover{color:var(--ink)}
+.nav .cta-mini{background:var(--brown);color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px}
+
+/* hero */
+.hero{padding:70px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+h1{font-size:clamp(46px,7vw,88px);font-weight:900;margin:18px 0 18px}
+h1 em{font-style:normal;color:var(--blue)}
+.role{font-family:Archivo,sans-serif;font-size:clamp(20px,2.4vw,28px);font-weight:700;color:var(--brown-2)}
+.role b{color:var(--green)}
+.lead{margin-top:16px;font-size:18px;color:#3b322b;max-width:600px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--brown);transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.ghost:hover{background:var(--brown);color:#fff}
+.portrait{position:relative;justify-self:center;width:min(360px,80vw)}
+.portrait .frame{border-radius:28px;overflow:hidden;aspect-ratio:4/4.6;background:var(--brown);transform:rotate(2deg);box-shadow:0 24px 50px -24px rgba(42,31,24,.55)}
+.portrait .frame img{width:100%;height:100%;object-fit:cover}
+.portrait::before{content:"";position:absolute;inset:16px -16px -16px 16px;border:2px solid var(--green);border-radius:28px;z-index:-1;transform:rotate(-3deg)}
+.badge{position:absolute;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 15px;font-size:13px;line-height:1.3;box-shadow:0 12px 26px -16px rgba(42,31,24,.5);animation:bob 5s ease-in-out infinite}
+.badge b{display:block;font-family:Archivo,sans-serif;font-size:16px}
+.badge.b1{left:-34px;bottom:46px}
+.badge.b1 b{color:var(--blue)}
+.badge.b2{right:-28px;top:30px;animation-delay:-2.5s}
+.badge.b2 b{color:var(--green)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--line)}
+.stats div{padding:22px 18px 6px 0}
+.stats b{display:block;font-family:Archivo,sans-serif;font-size:clamp(28px,3.4vw,42px);font-weight:900;line-height:1}
+.stats div:nth-child(1) b{color:var(--blue)}
+.stats div:nth-child(2) b{color:var(--green)}
+.stats div:nth-child(3) b{color:var(--tan)}
+.stats span{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
+
+/* faixa */
+.band{background:var(--brown);color:#f1ebe2;overflow:hidden;padding:17px 0;transform:rotate(-1.2deg);margin:40px -10px 0}
+.track{display:flex;gap:42px;width:max-content;animation:slide 36s linear infinite;font-family:Archivo,sans-serif;font-weight:700;font-size:20px}
+.track span:nth-child(3n+1){color:#8fb3f2}
+.track span:nth-child(3n+2){color:#8fd1a9}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section.block{padding:100px 0}
+.head{margin-bottom:46px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;margin-top:12px}
+h2 em{font-style:normal;color:var(--blue)}
+.head p{max-width:430px;color:var(--soft)}
+
+/* trajetória */
+.path{position:relative;display:grid;gap:0;padding-left:44px}
+.path .rail{position:absolute;left:12px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:3px}
+.path .rail i{display:block;width:100%;height:0;background:linear-gradient(var(--blue),var(--green));border-radius:3px}
+.stop{position:relative;padding:0 0 38px}
+.stop::before{content:"";position:absolute;left:-40px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--sand);border:3px solid var(--tan);transition:background .3s,border-color .3s}
+.stop.lit::before{background:var(--green);border-color:var(--green)}
+.stop .when{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tan)}
+.stop h3{font-size:24px;margin:4px 0 6px}
+.stop p{color:#4a4038;max-width:720px}
+
+/* experiência */
+.xp{display:grid;gap:22px}
+.job{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:38px}
+.job .top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.job h3{font-size:26px}
+.job .co{color:var(--blue);font-weight:600}
+.job .when{font-size:14px;color:var(--soft);text-align:right}
+.now{display:inline-block;background:var(--green-2);color:#1d6a41;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.case{border-radius:16px;padding:22px;background:var(--sand);border:1px solid var(--line);transition:transform .25s}
+.case:hover{transform:translateY(-4px)}
+.case .num{font-family:Archivo,sans-serif;font-size:34px;font-weight:900;color:var(--blue);line-height:1}
+.case:nth-child(2) .num{color:var(--green)}
+.case:nth-child(3) .num{color:var(--tan)}
+.case .num small{font-size:15px;font-weight:700;color:var(--soft);margin-left:4px}
+.case h4{font-size:16px;margin:12px 0 6px}
+.case p{font-size:14.5px;color:#4a4038}
+.job ul{list-style:none;display:grid;gap:12px}
+.job li{padding-left:24px;position:relative;color:#3b322b}
+.job li::before{content:"";position:absolute;left:0;top:11px;width:12px;height:3px;border-radius:2px;background:var(--green)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:8px;background:var(--blue-2);color:#1b4ea8}
+
+/* conquistas */
+.dark{background:var(--brown);color:#efe7dc}
+.dark .kicker{color:#d9ae83}
+.dark .head p{color:#bfb1a3}
+.dark h2 em{color:#8fb3f2}
+.win{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;margin-bottom:34px}
+.win .pics{position:relative;height:460px}
+.win .pics figure{position:absolute;border-radius:18px;overflow:hidden;border:5px solid #3a2b20;box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
+.win .pics figure img{width:100%;height:100%;object-fit:cover}
+.js .win .pics figure{clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.2,.7,.2,1)}
+.js .win.on .pics figure{clip-path:inset(0 0 0 0)}
+.js .win.on .pics figure.p2{transition-delay:.25s}
+.p1{left:0;top:0;width:78%;height:72%;transform:rotate(-2deg)}
+.p2{right:0;bottom:0;width:58%;height:52%;transform:rotate(3deg)}
+.medal{display:inline-flex;align-items:center;gap:12px;margin-bottom:14px}
+.medal i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font-style:normal;font-family:Archivo,sans-serif;font-weight:900;font-size:20px;color:#1d1814}
+.medal.gold i{background:#e2b54d}
+.medal.bronze i{background:#c98b57}
+.medal span{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#d9ae83}
+.win h3{font-size:clamp(26px,3vw,36px)}
+.win p{color:#cfc3b6;margin-top:12px}
+.win .tags span{background:#3a2b20;color:#f1ebe2}
+.win.rev{grid-template-columns:.9fr 1.1fr}
+.win.rev .txt{order:2}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.mini{border:1px solid #4a3628;border-radius:16px;padding:22px;transition:background .25s}
+.mini:hover{background:#33261d}
+.mini .label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8fd1a9}
+.mini h4{font-family:Archivo,sans-serif;font-size:19px;margin:8px 0 6px}
+.mini p{font-size:14px;color:#bfb1a3}
+.mini a{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:#8fb3f2;text-decoration:none}
+
+/* eventos */
+.events{display:grid;grid-template-columns:.8fr 1.2fr;gap:26px;align-items:stretch}
+.events figure{border-radius:22px;overflow:hidden;min-height:420px;position:relative}
+.events figure img{width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.events figure:hover img{transform:scale(1.06)}
+.events figure figcaption{position:absolute;left:16px;bottom:16px;background:rgba(250,247,242,.94);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600}
+.evlist{display:grid;gap:12px}
+.ev{display:grid;grid-template-columns:60px 1fr;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;transition:transform .25s,border-color .25s}
+.ev:hover{transform:translateX(6px);border-color:var(--tan)}
+.ev .ic{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;font-size:15px;color:#fff}
+.ev:nth-child(1) .ic{background:var(--blue)}
+.ev:nth-child(2) .ic{background:var(--green)}
+.ev:nth-child(3) .ic{background:var(--brown-2)}
+.ev:nth-child(4) .ic{background:var(--tan)}
+.ev h4{font-size:17px}
+.ev p{font-size:14.5px;color:var(--soft)}
+
+/* formação */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:34px}
+.card h3{font-size:26px;margin:10px 0 6px}
+.card .meta{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--sand)}
+.certs{display:grid;gap:12px;margin-top:12px}
+.certs div{display:flex;justify-content:space-between;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.certs div:last-child{border:0;padding-bottom:0}
+.certs span{color:var(--soft);font-size:14px;white-space:nowrap}
+
+/* sobre */
+.about-top{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.story p{font-size:18px;color:#3b322b}
+.story p+p{margin-top:16px}
+.story .big{font-family:Archivo,sans-serif;font-size:clamp(26px,3.2vw,38px);font-weight:800;line-height:1.15;color:var(--ink);margin-bottom:22px}
+.story .big em{font-style:normal;color:var(--green)}
+.hashi{background:var(--brown);color:#efe7dc;border-radius:24px;padding:34px;position:relative;overflow:hidden}
+.hashi .label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#d9ae83}
+.hashi h3{font-size:44px;font-weight:900;margin:6px 0 12px;color:#fff}
+.hashi p{color:#d6cabd}
+.sticks{position:absolute;right:26px;top:24px;width:90px;height:90px}
+.sticks i{position:absolute;left:40px;top:-6px;width:7px;height:104px;border-radius:4px;background:linear-gradient(#e0b27f,#a8774b);transform-origin:50% 100%}
+.sticks i:first-child{transform:rotate(-14deg)}
+.sticks i:last-child{transform:rotate(-2deg);left:52px}
+.js .hashi .sticks i:first-child{transform:rotate(-14deg) translateY(-20px);opacity:0;transition:transform .8s .2s,opacity .8s .2s}
+.js .hashi .sticks i:last-child{transform:rotate(-2deg) translateY(-20px);opacity:0;transition:transform .8s .4s,opacity .8s .4s}
+.js .hashi.on .sticks i:first-child{transform:rotate(-14deg);opacity:1}
+.js .hashi.on .sticks i:last-child{transform:rotate(-2deg);opacity:1}
+.hashi .note{margin-top:16px;font-size:14px;color:#bfb1a3;border-top:1px solid #4a3628;padding-top:14px}
+
+.loves{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.love{border-radius:22px;padding:28px;position:relative;overflow:hidden;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding-top:86px}
+.love .label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.love h4{font-family:Archivo,sans-serif;font-size:26px;font-weight:900;line-height:1.1;margin:6px 0 6px}
+.love p{font-size:14.5px;opacity:.9}
+.f1{background:var(--blue);color:#fff}
+.f1::before{content:"";position:absolute;top:18px;right:-30px;width:170px;height:22px;background:repeating-linear-gradient(90deg,#fff 0 11px,#1d1814 11px 22px);opacity:.9;transform:rotate(-12deg)}
+.f1::after{content:"";position:absolute;top:40px;right:-30px;width:170px;height:22px;background:repeating-linear-gradient(90deg,#1d1814 0 11px,#fff 11px 22px);opacity:.9;transform:rotate(-12deg)}
+.car{background:var(--green);color:#fff}
+.car .speed{position:absolute;top:26px;right:22px;display:grid;gap:7px}
+.car .speed i{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.75);margin-left:auto;animation:wind 1.4s ease-in-out infinite}
+.car .speed i:nth-child(1){width:70px}
+.car .speed i:nth-child(2){width:110px;animation-delay:.2s}
+.car .speed i:nth-child(3){width:50px;animation-delay:.4s}
+@keyframes wind{0%,100%{transform:translateX(0);opacity:.5}50%{transform:translateX(-14px);opacity:1}}
+.learn{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.learn .bars{position:absolute;top:24px;right:24px;display:flex;align-items:flex-end;gap:6px;height:60px}
+.learn .bars i{display:block;width:12px;border-radius:4px;background:var(--tan)}
+.learn .bars i:nth-child(1){height:30%}
+.learn .bars i:nth-child(2){height:55%;background:var(--green)}
+.learn .bars i:nth-child(3){height:80%;background:var(--blue)}
+.learn .bars i:nth-child(4){height:100%;background:var(--brown-2)}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;border-top:1px solid var(--line);border-left:1px solid var(--line);background:var(--paper)}
+.facts div{padding:20px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .2s}
+.facts div:hover{background:var(--green-2)}
+.facts .label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tan)}
+.facts b{display:block;margin-top:6px;font-size:16px}
+.facts small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+
+/* contato */
+.contact{background:var(--brown);color:#efe7dc;padding:100px 0 46px;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(40px,6vw,76px);font-weight:900}
+.contact h2 em{font-style:normal;color:#8fd1a9}
+.contact p.sub{color:#bfb1a3;margin:16px 0 36px;max-width:560px;font-size:17px}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.links a{display:block;border:1px solid #4a3628;border-radius:16px;padding:22px 24px;text-decoration:none;transition:background .25s,transform .25s}
+.links a:hover{background:#33261d;transform:translateY(-3px)}
+.links .label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#d9ae83}
+.links b{display:block;margin-top:6px;font-size:17px}
+.links a{display:flex;align-items:center;gap:16px}
+.links .ico{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;transition:transform .25s}
+.links a:hover .ico{transform:scale(1.08) rotate(-4deg)}
+.links .ico svg{width:26px;height:26px}
+.i-wa{background:#25d366}.i-li{background:#0a66c2}.i-gh{background:#f1ebe2;color:#1d1814!important}
+.links .txt{min-width:0}
+.links b{word-break:break-word}
+footer{margin-top:70px;padding-top:22px;border-top:1px solid #3f2f24;display:flex;justify-content:space-between;font-size:13px;color:#9c8f82}
+
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.on{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .hero{padding:44px 0 30px}
+  .hero .wrap{grid-template-columns:1fr;gap:44px}
+  .portrait{order:-1;width:min(280px,72vw)}
+  .badge.b1{left:-20px}
+  .badge.b2{right:-20px}
+  .stats{grid-template-columns:1fr 1fr}
+  .cases,.minis,.loves,.edu,.links{grid-template-columns:1fr}
+  .job{padding:26px}
+  .job .when{text-align:left}
+  .win,.win.rev{grid-template-columns:1fr}
+  .win.rev .txt{order:0}
+  .win .pics{height:340px}
+  .events{grid-template-columns:1fr}
+  .events figure{min-height:380px}
+  .about-top{grid-template-columns:1fr;gap:30px}
+  .facts{grid-template-columns:1fr 1fr}
+  section.block{padding:72px 0}
+  footer{flex-direction:column;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="logo" href="#topo">alexandre<span>.</span>silva</a>
+    <ul>
+      <li><a href="#trajetoria">Trajetória</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#conquistas">Conquistas</a></li>
+      <li><a href="#sobre">Sobre mim</a></li>
+    </ul>
+    <a class="cta-mini" href="https://wa.me/5511913713787" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <span class="kicker">São Paulo · IA aplicada a negócios</span>
+      <h1>Alexandre<br><em>Silva</em></h1>
+      <p class="role">AI Solutions Engineer na <b>Amorim Global</b></p>
+      <p class="lead">Construo automações e agentes de IA que resolvem problemas reais de empresa: do CRM ao financeiro, do WhatsApp ao painel da diretoria. Antes de programar, eu empreendi, e isso muda o jeito como eu penso cada solução.</p>
+      <div class="btns">
+        <a class="btn main" href="https://wa.me/5511913713787" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn ghost" href="#conquistas">Ver conquistas</a>
+        <a class="btn ghost" href="https://github.com/AleIAutomations" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/alexandre-silva-8512a32a8/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="frame"><img src="assets/alexandre.jpg" alt="Foto de Alexandre Silva" width="375" height="374"></div>
+      <div class="badge b1"><b>1º lugar</b>Hackathon Google Brasil</div>
+      <div class="badge b2"><b>IA na FIAP</b>Tecnólogo, até 2027</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="rv"><b>1º</b><span>Hackathon do Google, desafio Empreende com IA</span></div>
+      <div class="rv"><b>3º</b><span>Next FIAP, com o totem FlexMed</span></div>
+      <div class="rv"><b data-count="1100" data-prefix="+">+1.100</b><span>contratos organizados em um índice automático</span></div>
+      <div class="rv"><b data-count="4000" data-prefix="~">~4.000</b><span>leads acompanhados no painel comercial em 27 dias</span></div>
+    </div>
+  </div>
+  <div class="band" aria-hidden="true">
+    <div class="track">
+      <span>Python</span><span>Agentes de IA</span><span>LLMs</span><span>RAG</span><span>GraphRAG</span><span>n8n</span><span>APIs</span><span>Next.js</span><span>Machine Learning</span><span>Visão computacional</span><span>AWS</span><span>Oracle SQL</span><span>Power BI</span><span>Integração com CRM</span>
+      <span>Python</span><span>Agentes de IA</span><span>LLMs</span><span>RAG</span><span>GraphRAG</span><span>n8n</span><span>APIs</span><span>Next.js</span><span>Machine Learning</span><span>Visão computacional</span><span>AWS</span><span>Oracle SQL</span><span>Power BI</span><span>Integração com CRM</span>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="trajetoria">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kicker">Trajetória</span><h2>Do balcão para a <em>IA</em></h2></div>
+      <p>Não comecei pela faculdade. Comecei trabalhando, vendendo e resolvendo problema com pouco recurso.</p>
+    </div>
+    <div class="path" id="path">
+      <div class="rail"><i id="fill"></i></div>
+      <div class="stop rv">
+        <span class="when">O começo</span>
+        <h3>Trabalho cedo, na operação</h3>
+        <p>Minhas primeiras experiências foram operacionais. Foi ali que aprendi execução, resiliência e como as coisas funcionam no mundo real, fora da sala de aula.</p>
+      </div>
+      <div class="stop rv">
+        <span class="when">Primeiro negócio</span>
+        <h3>E-commerce de camisas de time</h3>
+        <p>Construí do zero uma loja online que chegou a faturar R$ 10 mil por mês. Aprendi a decidir sob pressão, errar e recomeçar.</p>
+      </div>
+      <div class="stop rv">
+        <span class="when">mar/2025</span>
+        <h3>Descubro as automações com IA e abro a G3 Ecom</h3>
+        <p>Aprendi n8n, conectei APIs, subi servidores e criei uma consultoria de agentes de IA para e-commerces. Ali percebi que o meu caminho era tecnologia.</p>
+      </div>
+      <div class="stop rv">
+        <span class="when">ago/2025</span>
+        <h3>Entro na FIAP para estudar Inteligência Artificial</h3>
+        <p>Quis dar base sólida para o que eu já fazia na prática: Machine Learning, Deep Learning, Python, estatística, AWS, IoT e cibersegurança.</p>
+      </div>
+      <div class="stop rv">
+        <span class="when">jul/2026 · hoje</span>
+        <h3>AI Solutions Engineer na Amorim Global</h3>
+        <p>Automatizo o caminho entre o comercial e o financeiro e construo painéis que a liderança usa para acompanhar metas em tempo real.</p>
+      </div>
+      <div class="stop rv">
+        <span class="when">nov e dez/2026</span>
+        <h3>3º no Next FIAP e 1º no Hackathon do Google</h3>
+        <p>Dois pódios em um mês: o totem FlexMed para farmácias e o Próxio, uma plataforma de carreira com IA para estudantes do ensino médio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="experiencia" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kicker">Experiência</span><h2>O que eu construo no <em>trabalho</em></h2></div>
+    </div>
+    <div class="xp">
+      <article class="job rv">
+        <div class="top">
+          <div><h3>AI Solutions Engineer <span class="now">Atual</span></h3><span class="co">Amorim Global · estágio</span></div>
+          <div class="when">jul/2026 até hoje<br>São Paulo</div>
+        </div>
+        <div class="cases">
+          <div class="case">
+            <div class="num">CRM<small>→ financeiro</small></div>
+            <h4>Automação de vendas</h4>
+            <p>Quando uma negociação avança no funil, o sistema valida os dados, encontra ou cria o cliente e registra a venda na Conta Azul com valor e parcelas. Tem prevenção de duplicidade, nova tentativa automática e aviso de inadimplência para o financeiro.</p>
+          </div>
+          <div class="case">
+            <div class="num">~4.000<small>leads</small></div>
+            <h4>Painel Comercial e Jurídico</h4>
+            <p>Aplicações em Next.js dentro do Bitrix24 com leads, reuniões, propostas, conversão e meta por área e por advogado. Resolvi gargalos de desempenho para a liderança acompanhar a meta em tempo real.</p>
+          </div>
+          <div class="case">
+            <div class="num">+1.100<small>contratos</small></div>
+            <h4>Índice de contratos</h4>
+            <p>Reúne todos os contratos da história da empresa, com status de pagamento e parcelas sincronizados automaticamente com a Conta Azul.</p>
+          </div>
+        </div>
+        <div class="tags"><span>Next.js</span><span>Bitrix24</span><span>Conta Azul</span><span>APIs</span><span>Automação</span></div>
+      </article>
+
+      <article class="job rv">
+        <div class="top">
+          <div><h3>Fundador e AI Solutions Engineer</h3><span class="co">G3 Ecom · consultoria de automação com IA</span></div>
+          <div class="when">mar/2025 a jan/2026<br>São Paulo · híbrido</div>
+        </div>
+        <ul>
+          <li>Atendi e-commerces de moda e revenda que faturavam entre R$ 300 mil e R$ 500 mil por mês.</li>
+          <li>Criei um agente de IA no WhatsApp que aquecia e convertia leads vindos de anúncios, mandando cada pessoa para o site ou para uma vendedora conforme o momento da compra.</li>
+          <li>Montei um agente de pós-venda que coletava a opinião das revendedoras e virava relatório para orientar as próximas coleções.</li>
+          <li>Usei RAG para os agentes melhorarem com os dados reais da operação, e entreguei a cada cliente um painel com métricas e retorno das automações.</li>
+          <li>Cuidei de tudo: prospecção, diagnóstico, desenvolvimento, testes, implantação e suporte.</li>
+        </ul>
+        <div class="tags"><span>Agentes de IA</span><span>WhatsApp</span><span>n8n</span><span>RAG</span><span>Meta Ads</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block dark" id="conquistas">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kicker">Conquistas</span><h2>Hackathons e <em>pódios</em></h2></div>
+      <p>Onde eu mais aprendo é construindo com pouco tempo e um problema grande na frente.</p>
+    </div>
+
+    <article class="win rv">
+      <div class="txt">
+        <div class="medal gold"><i>1º</i><span>Google Campus São Paulo · dez/2026</span></div>
+        <h3>Hackathon do Google Brasil, desafio Empreende com IA</h3>
+        <p>Nosso time criou o Próxio, uma plataforma que liga as competências da BNCC a carreiras reais e aproxima o estudante de mentores. Fiquei na frente de IA: recomendação por similaridade entre aluno, carreiras e mentores, RAG sobre a BNCC e GraphRAG para montar a trilha de cada aluno.</p>
+        <div class="tags"><span>Google Gemini</span><span>RAG</span><span>GraphRAG</span><span>Recomendação</span></div>
+      </div>
+      <div class="pics">
+        <figure class="p1"><img src="assets/google-time.jpg" alt="Time vencedor do Hackathon do Google" loading="lazy"></figure>
+        <figure class="p2"><img src="assets/google-vitoria.jpg" alt="Comemoração do anúncio do 1º lugar" loading="lazy"></figure>
+      </div>
+    </article>
+
+    <article class="win rev rv">
+      <div class="txt">
+        <div class="medal bronze"><i>3º</i><span>Next FIAP · nov/2026</span></div>
+        <h3>FlexMed, o totem que leva a farmácia para o próximo nível</h3>
+        <p>Feito com a Flexmedia: atendimento em Libras, compra pelo totem, estoque com curva ABC e anúncios segmentados por faixa etária. Tudo com visão computacional e machine learning rodando localmente, sem guardar imagem de rosto, em respeito à LGPD.</p>
+        <div class="tags"><span>Visão computacional</span><span>Machine Learning</span><span>IA local</span><span>LGPD</span></div>
+      </div>
+      <div class="pics">
+        <figure class="p1"><img src="assets/fiap-next.jpg" alt="Alexandre e Mariana no Next FIAP" loading="lazy" style="object-position:50% 40%"></figure>
+        <figure class="p2"><img src="assets/flexmed-totem.jpg" alt="Totem FlexMed funcionando" loading="lazy" style="object-position:40% 40%"></figure>
+      </div>
+    </article>
+
+    <div class="minis">
+      <div class="mini rv">
+        <span class="label">NASA Space Apps</span>
+        <h4>TerraAlerta NISAR</h4>
+        <p>Painel que ajuda a Defesa Civil a decidir quais encostas inspecionar primeiro depois de chuvas fortes, com dados de radar da NASA e da ISRO em São Sebastião e Brumadinho.</p>
+        <a href="https://github.com/AleIAutomations/Hackthon-NASA" target="_blank" rel="noopener">Ver código →</a>
+      </div>
+      <div class="mini rv">
+        <span class="label">OpenAI</span>
+        <h4>Hackathon OpenAI</h4>
+        <p>Projeto desenvolvido em outubro de 2026, publicado e funcionando online.</p>
+        <a href="https://hackthon-open-ai.vercel.app" target="_blank" rel="noopener">Ver projeto →</a>
+      </div>
+      <div class="mini rv">
+        <span class="label">Mais desafios</span>
+        <h4>Tractian e Rivio × LEPoli</h4>
+        <p>Outros hackathons de 2026 em que participei construindo soluções do zero em pouco tempo.</p>
+        <a href="https://github.com/AleIAutomations" target="_blank" rel="noopener">Ver repositórios →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="eventos">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kicker">Eventos</span><h2>Onde eu vou para <em>aprender</em></h2></div>
+      <p>Cada evento vira repertório para as soluções que eu desenho no dia a dia.</p>
+    </div>
+    <div class="events">
+      <figure class="rv"><img src="assets/ibm-summit.jpg" alt="Alexandre no IBM Tech Summit Brasil" loading="lazy"><figcaption>IBM Tech Summit Brasil · 2026</figcaption></figure>
+      <div class="evlist">
+        <div class="ev rv"><div class="ic">IBM</div><div><h4>IBM Tech Summit Brasil</h4><p>Agentes de IA corporativos com watsonx Orchestrate e gestão de dispositivos na era da IA.</p></div></div>
+        <div class="ev rv"><div class="ic">GCP</div><div><h4>Database Community Talk, no Google Cloud</h4><p>SQL sem conexões persistentes, Terraform e agentes ligados a bancos de dados via MCP.</p></div></div>
+        <div class="ev rv"><div class="ic">IBM</div><div><h4>IBM Innovation Studio com a Quarkus Club</h4><p>Imersão em agentes de IA, automação de fluxos e modernização de aplicações.</p></div></div>
+        <div class="ev rv"><div class="ic">AI</div><div><h4>AI Conf'Roll 2026</h4><p>Uma tarde sobre IA na saúde, atendimento, vibe coding e o futuro do trabalho.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="formacao" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kicker">Formação</span><h2>O que eu <em>estudo</em></h2></div>
+    </div>
+    <div class="edu">
+      <div class="card rv">
+        <span class="kicker">Graduação</span>
+        <h3>Tecnólogo em Inteligência Artificial</h3>
+        <p class="meta">FIAP · ago/2025 a ago/2027</p>
+        <div class="chips"><span>Machine Learning</span><span>Deep Learning</span><span>Python</span><span>Estatística com R</span><span>AWS</span><span>IoT</span><span>Cibersegurança</span></div>
+      </div>
+      <div class="card rv">
+        <span class="kicker">Certificações</span>
+        <div class="certs">
+          <div><b>Modelagem de Dados para IA</b><span>FIAP · 2026</span></div>
+          <div><b>Banco de Dados Oracle</b><span>Oracle · 2026</span></div>
+          <div><b>Data Visualization (Power BI e Tableau)</b><span>FIAP · 2026</span></div>
+          <div><b>Python para Sistemas Inteligentes</b><span>FIAP · 2025</span></div>
+          <div><b>Contas a pagar, receber e tesouraria</b><span>Senac SP</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sobre" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kicker">Sobre mim</span><h2>Quem eu sou <em>fora do código</em></h2></div>
+    </div>
+    <div class="about-top">
+      <div class="story rv">
+        <p class="big">Gosto de tecnologia porque gosto de resolver problemas. <em>Eu acho divertido.</em></p>
+        <p>Sou de São Paulo e sempre fui curioso. Quando entrei na tecnologia, me senti mais à vontade para ser quem eu sempre fui: alguém que procura um problema novo para resolver.</p>
+        <p>O que me diferencia não é só o técnico. Eu sei o que é ter cliente, entregar produto, cuidar de operação e fazer funcionar com recurso limitado. Isso muda a forma como eu penso cada solução.</p>
+      </div>
+      <div class="hashi rv">
+        <div class="sticks" aria-hidden="true"><i></i><i></i></div>
+        <span class="label">Meu cachorro</span>
+        <h3>Hashi</h3>
+        <p>A ideia era homenagear o Hachiko, do filme <i>Sempre ao Seu Lado</i>. Só que na época eu não sabia escrever o nome do cachorro do filme e acabei colocando o nome dos palitinhos de comida japonesa.</p>
+        <p class="note">Deu certo: combina com a minha comida favorita.</p>
+      </div>
+    </div>
+
+    <div class="loves">
+      <div class="love f1 rv">
+        <span class="label">Hobby</span>
+        <h4>Fórmula 1</h4>
+        <p>Acompanho as corridas e piloto no simulador. O cockpit próprio ainda está no cofrinho.</p>
+      </div>
+      <div class="love car rv">
+        <div class="speed" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="label">Carro dos sonhos</span>
+        <h4>Koenigsegg</h4>
+        <p>Engenharia levada ao limite. Um dia.</p>
+      </div>
+      <div class="love learn rv">
+        <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <span class="label">O que mais gosto de fazer</span>
+        <h4>Aprender coisa nova</h4>
+        <p>Eventos, hackathons, cursos: se tem algo novo para entender, eu vou.</p>
+      </div>
+    </div>
+
+    <div class="facts rv">
+      <div><span class="label">Cidade</span><b>São Paulo</b></div>
+      <div><span class="label">Comida</span><b>Japonesa</b><small>de hashi, claro</small></div>
+      <div><span class="label">Série</span><b>Nenhuma agora</b><small>aceito indicações</small></div>
+      <div><span class="label">Motivação</span><b>Resolver problemas</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <span class="kicker">Contato</span>
+    <h2 class="rv">Tem um problema para <em>resolver?</em></h2>
+    <p class="sub rv">Estou aberto a conversar sobre oportunidades em IA, automação e engenharia de software.</p>
+    <div class="links">
+      <a class="rv" href="https://wa.me/5511913713787" target="_blank" rel="noopener"><span class="ico i-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1 6.98-12.6 8.23 8.23 0 0 1 0 16.46zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.98-.14.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></span><span class="txt"><span class="label">WhatsApp</span><b>(11) 91371-3787</b></span></a>
+      <a class="rv" href="https://www.linkedin.com/in/alexandre-silva-8512a32a8/" target="_blank" rel="noopener"><span class="ico i-li"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span><span class="txt"><span class="label">LinkedIn</span><b>alexandre-silva-8512a32a8</b></span></a>
+      <a class="rv" href="https://github.com/AleIAutomations" target="_blank" rel="noopener"><span class="ico i-gh"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg></span><span class="txt"><span class="label">GitHub</span><b>AleIAutomations</b></span></a>
+    </div>
+    <footer>
+      <span>Alexandre Silva · 2026</span>
+      <span>São Paulo, SP</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// contadores
+const fmt=n=>n.toLocaleString('pt-BR');
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,t=+el.dataset.count,p=el.dataset.prefix||'';let s=null,done=false;
+  const step=ts=>{if(done)return;if(!s)s=ts;const k=Math.min((ts-s)/1400,1);el.textContent=p+fmt(Math.round(t*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);setTimeout(()=>{done=true;el.textContent=p+fmt(t)},1700);cio.unobserve(el)}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+// linha da trajetória e barra de leitura
+const path=document.getElementById('path'),fill=document.getElementById('fill'),stops=[...document.querySelectorAll('.stop')],bar=document.getElementById('progress');
+function onScroll(){
+  const r=path.getBoundingClientRect(),vh=innerHeight;
+  const k=Math.max(0,Math.min(1,(vh*.6-r.top)/r.height));fill.style.height=(k*100)+'%';
+  stops.forEach(s=>s.classList.toggle('lit',s.getBoundingClientRect().top<vh*.6));
+  const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>
